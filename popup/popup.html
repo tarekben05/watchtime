@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WatchTime</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <span class="app-name">WatchTime</span>
+        <div class="status-indicator" id="tracking-status-badge">
+          <span class="status-dot"></span>
+          <span class="status-text">Live</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" id="btn-toggle-tracking" title="Pause / Resume">
+          <svg id="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <svg id="icon-play" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6 4 20 12 6 20"></polygon>
+          </svg>
+        </button>
+        <button class="btn-icon" id="btn-open-dashboard" title="Dashboard">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 3v18h18"></path>
+            <path d="M18 17V9"></path>
+            <path d="M13 17V5"></path>
+            <path d="M8 17v-3"></path>
+          </svg>
+        </button>
+        <button class="btn-icon" id="btn-open-options" title="Settings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Time Display -->
+    <div class="time-block">
+      <div class="time-label">Today's Watch Time</div>
+      <div class="time-digits" id="hero-total-time">00:00:00</div>
+      
+      <!-- Minimalist Progress Bar -->
+      <div class="limit-track">
+        <div class="limit-bar" id="hero-progress-bar" style="width: 0%;"></div>
+      </div>
+      <div class="limit-meta">
+        <span id="hero-percent-text">0% of daily limit</span>
+        <span id="hero-remaining-text">No limit</span>
+      </div>
+    </div>
+
+    <!-- Active vs Hidden Breakdown -->
+    <div class="stats-row">
+      <div class="stat-col">
+        <div class="stat-meta">
+          <span class="dot-active"></span>
+          <span class="stat-title">Active</span>
+        </div>
+        <div class="stat-number" id="active-time">0m</div>
+      </div>
+
+      <div class="stat-divider"></div>
+
+      <div class="stat-col">
+        <div class="stat-meta">
+          <span class="dot-hidden"></span>
+          <span class="stat-title">Background</span>
+        </div>
+        <div class="stat-number" id="hidden-time">0m</div>
+      </div>
+    </div>
+
+    <!-- Live Media Session -->
+    <div class="section" id="section-live-media">
+      <div class="section-header">
+        <span class="section-title">Playing Now</span>
+        <span class="badge-count" id="live-playing-count">0</span>
+      </div>
+      <div class="sessions-list" id="live-tabs-container">
+        <div class="empty-state">No media playing</div>
+      </div>
+    </div>
+
+    <!-- Top Sites -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">Top Sites</span>
+      </div>
+      <div class="domains-list" id="domains-list-container">
+        <div class="empty-state">No activity recorded today</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <button class="footer-link" id="btn-footer-dashboard">
+        <span>Open Full Dashboard</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

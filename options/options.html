@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WatchTime - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="settings-layout">
+    <!-- Sidebar -->
+    <aside class="settings-sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-text">WatchTime</span>
+        <span class="version-tag">Settings</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#section-limits" class="nav-link active">Watch Limits</a>
+        <a href="#section-sites" class="nav-link">Site Limits</a>
+        <a href="#section-alerts" class="nav-link">Alerts & Warnings</a>
+        <a href="#section-badge" class="nav-link">Badge & Exclusions</a>
+        <a href="#section-storage" class="nav-link">Storage & Retention</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button id="btn-nav-dashboard" class="btn-sidebar">Open Dashboard</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="settings-main">
+      <header class="main-header">
+        <div>
+          <h1 class="header-title">Preferences</h1>
+          <p class="header-sub">Configure limits, alerts, and tracking rules.</p>
+        </div>
+        <button id="btn-save-settings" class="btn-save">Save Changes</button>
+      </header>
+
+      <!-- Toast -->
+      <div id="save-toast" class="toast hidden">
+        <span>Settings saved</span>
+      </div>
+
+      <!-- Section 1: Watch Limits -->
+      <section id="section-limits" class="setting-group">
+        <h2 class="group-title">Global Watch Limits</h2>
+        
+        <div class="field">
+          <div class="field-header">
+            <label for="input-daily-total">Daily Total Watch Limit</label>
+            <span class="field-val mono" id="disp-daily-total">120 mins</span>
+          </div>
+          <div class="field-controls">
+            <input type="range" id="slider-daily-total" min="0" max="600" step="10" value="120">
+            <input type="number" id="input-daily-total" min="0" max="600" value="120" class="input-num mono">
+            <span class="unit">min</span>
+          </div>
+          <p class="field-desc">Set to 0 to disable daily total tracking cap.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label for="input-daily-hidden">Daily Background Tab Limit</label>
+            <span class="field-val mono" id="disp-daily-hidden">30 mins</span>
+          </div>
+          <div class="field-controls">
+            <input type="range" id="slider-daily-hidden" min="0" max="300" step="5" value="30">
+            <input type="number" id="input-daily-hidden" min="0" max="300" value="30" class="input-num mono">
+            <span class="unit">min</span>
+          </div>
+          <p class="field-desc">Tracks video/audio playing in unfocused or background tabs.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label for="input-continuous">Break Reminder</label>
+            <span class="field-val mono" id="disp-continuous">45 mins</span>
+          </div>
+          <div class="field-controls">
+            <input type="range" id="slider-continuous" min="0" max="180" step="5" value="45">
+            <input type="number" id="input-continuous" min="0" max="180" value="45" class="input-num mono">
+            <span class="unit">min</span>
+          </div>
+          <p class="field-desc">Remind yourself to rest your eyes after continuous watching.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label for="slider-warn-threshold">Warning Threshold</label>
+            <span class="field-val mono" id="disp-warn-threshold">80%</span>
+          </div>
+          <div class="field-controls">
+            <input type="range" id="slider-warn-threshold" min="50" max="95" step="5" value="80">
+            <input type="number" id="input-warn-threshold" min="50" max="95" value="80" class="input-num mono">
+            <span class="unit">%</span>
+          </div>
+          <p class="field-desc">Trigger early notice when reaching this percentage of limit.</p>
+        </div>
+      </section>
+
+      <!-- Section 2: Site Specific Limits -->
+      <section id="section-sites" class="setting-group">
+        <h2 class="group-title">Site-Specific Limits</h2>
+        
+        <div class="inline-add">
+          <input type="text" id="new-domain-input" placeholder="Domain (e.g. youtube.com)" class="input-text">
+          <input type="number" id="new-domain-limit" placeholder="Minutes" min="1" max="600" class="input-num mono" style="width: 90px;">
+          <button id="btn-add-domain-limit" class="btn-subtle">Add Limit</button>
+        </div>
+
+        <table class="simple-table" id="domain-limits-table">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Limit</th>
+              <th style="width: 40px;"></th>
+            </tr>
+          </thead>
+          <tbody id="domain-limits-tbody">
+            <!-- Rendered Rows -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section 3: Alerts & Notifications -->
+      <section id="section-alerts" class="setting-group">
+        <h2 class="group-title">Alerts & Warning Channels</h2>
+
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-name">Desktop Notifications</div>
+            <div class="toggle-desc">Show native Chrome system notifications when limits are approached or reached.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-notifications" checked>
+            <span class="switch-ui"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-name">In-Page Warning Toast</div>
+            <div class="toggle-desc">Display an unobtrusive floating notification on the video page with +15m Snooze.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-inpage-banner" checked>
+            <span class="switch-ui"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-name">Audio Alert Chime</div>
+            <div class="toggle-desc">Play a subtle synthesized chime when a limit warning fires.</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button id="btn-test-sound" class="btn-subtle" style="font-size: 11px;">Test Sound</button>
+            <label class="switch">
+              <input type="checkbox" id="toggle-sound" checked>
+              <span class="switch-ui"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-name">Auto-Pause on Limit Reached</div>
+            <div class="toggle-desc">Automatically pause media playback when daily limit is 100% exceeded.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-autopause">
+            <span class="switch-ui"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 4: Badge & Exclusions -->
+      <section id="section-badge" class="setting-group">
+        <h2 class="group-title">Badge & Excluded Domains</h2>
+
+        <div class="field">
+          <label for="select-badge-mode">Toolbar Badge Counter</label>
+          <select id="select-badge-mode" class="input-select">
+            <option value="todayTotal">Today's Total Time (e.g. 1h45)</option>
+            <option value="active">Active Screen Time Only</option>
+            <option value="hidden">Background Time Only</option>
+            <option value="remaining">Remaining Limit Time</option>
+            <option value="off">Disabled (No Badge)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Excluded Domains (e.g. video conferencing / work)</label>
+          <div class="inline-add">
+            <input type="text" id="new-ignored-input" placeholder="e.g. meet.google.com" class="input-text">
+            <button id="btn-add-ignored" class="btn-subtle">Exclude</button>
+          </div>
+          <div class="tags-row" id="ignored-tags-container">
+            <!-- Tags -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Data & Retention -->
+      <section id="section-storage" class="setting-group">
+        <h2 class="group-title">Storage & Data Retention</h2>
+
+        <div class="field">
+          <label for="select-retention">Local Data Retention</label>
+          <select id="select-retention" class="input-select">
+            <option value="30">Keep last 30 days (Recommended)</option>
+            <option value="60">Keep last 60 days</option>
+            <option value="90">Keep last 90 days</option>
+            <option value="365">Keep last 1 year</option>
+            <option value="0">Keep Forever (Never auto-delete)</option>
+          </select>
+          <p class="field-desc">Old records are automatically pruned locally to keep storage lightweight.</p>
+        </div>
+
+        <div class="actions-grid">
+          <div class="action-box">
+            <span class="action-title">Export Backup (JSON)</span>
+            <p class="action-desc">Download full raw backup of stats and preferences.</p>
+            <button id="btn-export-json" class="btn-subtle">Export JSON</button>
+          </div>
+
+          <div class="action-box">
+            <span class="action-title">Export Report (CSV)</span>
+            <p class="action-desc">Download spreadsheet for Excel or Google Sheets.</p>
+            <button id="btn-export-csv" class="btn-subtle">Export CSV</button>
+          </div>
+
+          <div class="action-box">
+            <span class="action-title">Import Backup</span>
+            <p class="action-desc">Restore stats from a previous JSON backup.</p>
+            <input type="file" id="import-file-input" accept=".json" class="hidden">
+            <button id="btn-trigger-import" class="btn-subtle">Import JSON</button>
+          </div>
+
+          <div class="action-box danger">
+            <span class="action-title">Clear All History</span>
+            <p class="action-desc">Permanently erase all local watch time records.</p>
+            <button id="btn-clear-history" class="btn-danger">Clear All Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+/* Minimalist In-Page Warning Toast (Linear / Native HUD Style) */
+
+#watch-tracker-warning-container {
+  all: initial;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  pointer-events: auto;
+  box-sizing: border-box;
+  animation: wt-toast-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes wt-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wt-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+.wt-banner {
+  background: #121215;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  color: #fafafa;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.wt-banner.wt-exceeded {
+  border-color: #f43f5e;
+}
+
+.wt-banner.wt-approaching {
+  border-color: #eab308;
+}
+
+.wt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wt-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wt-icon {
+  font-size: 14px;
+}
+
+.wt-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.wt-close-btn {
+  background: transparent;
+  border: none;
+  color: #71717a;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.wt-close-btn:hover {
+  color: #ffffff;
+}
+
+.wt-message {
+  font-size: 12px;
+  color: #a1a1aa;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Minimalist Progress Track */
+.wt-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wt-progress-bar-bg {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.wt-progress-bar-fill {
+  height: 100%;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.wt-banner.wt-approaching .wt-progress-bar-fill {
+  background: #eab308;
+}
+
+.wt-banner.wt-exceeded .wt-progress-bar-fill {
+  background: #f43f5e;
+}
+
+.wt-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: #71717a;
+  font-weight: 500;
+}
+
+/* Action Buttons */
+.wt-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.wt-btn {
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  border: 1px solid transparent;
+}
+
+.wt-btn-primary {
+  background: #ffffff;
+  color: #09090b;
+  font-weight: 600;
+  flex: 1;
+}
+
+.wt-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.wt-btn-secondary {
+  background: transparent;
+  border-color: #27272a;
+  color: #a1a1aa;
+}
+
+.wt-btn-secondary:hover {
+  background: #18181b;
+  color: #ffffff;
+}

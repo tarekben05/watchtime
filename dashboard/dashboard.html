@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WatchTime - Analytics</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dash-layout">
+    <!-- Header -->
+    <header class="dash-nav">
+      <div class="brand">
+        <span class="brand-title">WatchTime</span>
+        <span class="brand-sub">Analytics</span>
+      </div>
+
+      <div class="nav-controls">
+        <div class="date-filter-group" id="time-filter-buttons">
+          <button class="filter-btn active" data-range="today">Today</button>
+          <button class="filter-btn" data-range="yesterday">Yesterday</button>
+          <button class="filter-btn" data-range="7days">7 Days</button>
+          <button class="filter-btn" data-range="30days">30 Days</button>
+          <button class="filter-btn" data-range="all">All Time</button>
+        </div>
+
+        <button id="btn-export-csv" class="btn-outline" title="Export CSV">Export CSV</button>
+        <button id="btn-open-settings" class="btn-outline" title="Settings">Settings</button>
+      </div>
+    </header>
+
+    <!-- Key Metrics Grid -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-label">Total Watch Time</span>
+        <div class="metric-value" id="val-total-time">0h 00m</div>
+        <span class="metric-meta" id="sub-total-time">0 sessions</span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Active Screen Time</span>
+        <div class="metric-value" id="val-active-time">0h 00m</div>
+        <span class="metric-meta" id="sub-active-percent">0% of total</span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Background Audio / Tab</span>
+        <div class="metric-value" id="val-hidden-time">0h 00m</div>
+        <span class="metric-meta" id="sub-hidden-percent">0% of total</span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Top Platform</span>
+        <div class="metric-value" id="val-top-platform">—</div>
+        <span class="metric-meta" id="sub-top-platform-time">0m</span>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="charts-row">
+      <!-- 7-Day Trend Stacked Bar Chart -->
+      <div class="panel main-chart-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">Daily Activity</h3>
+            <span class="panel-sub">Active vs Background watch time</span>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="dot-active"></span> Active</span>
+            <span class="legend-item"><span class="dot-hidden"></span> Background</span>
+          </div>
+        </div>
+        <div class="bar-chart" id="bar-chart-container">
+          <!-- Rendered Bars -->
+        </div>
+      </div>
+
+      <!-- Ratio Split Panel -->
+      <div class="panel ratio-panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Focus Ratio</h3>
+        </div>
+        <div class="ratio-body">
+          <div class="ratio-numbers">
+            <div>
+              <span class="ratio-big" id="ratio-active-pct">0%</span>
+              <span class="ratio-sub">Active</span>
+            </div>
+            <div style="text-align: right;">
+              <span class="ratio-big" id="ratio-hidden-pct">0%</span>
+              <span class="ratio-sub">Background</span>
+            </div>
+          </div>
+          <div class="ratio-bar-track">
+            <div class="ratio-bar-active" id="ratio-bar-active" style="width: 50%;"></div>
+            <div class="ratio-bar-hidden" id="ratio-bar-hidden" style="width: 50%;"></div>
+          </div>
+          <div class="ratio-details">
+            <div class="ratio-detail-row">
+              <span>Active Duration</span>
+              <span class="mono" id="donut-active-time">0m</span>
+            </div>
+            <div class="ratio-detail-row">
+              <span>Background Duration</span>
+              <span class="mono" id="donut-hidden-time">0m</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 24-Hour Time Distribution -->
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">24-Hour Distribution</h3>
+          <span class="panel-sub">Activity by hour of day (00:00 – 23:00)</span>
+        </div>
+      </div>
+      <div class="hourly-grid" id="hourly-bars-container">
+        <!-- Rendered Hourly Columns -->
+      </div>
+    </div>
+
+    <!-- Platform Breakdown Table -->
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Platforms & Websites</h3>
+          <span class="panel-sub">Time spent across detected video players</span>
+        </div>
+        <input type="text" id="domain-search-input" placeholder="Filter platforms..." class="search-input">
+      </div>
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Active Time</th>
+              <th>Background Time</th>
+              <th>Total Time</th>
+              <th style="width: 140px;">Share</th>
+            </tr>
+          </thead>
+          <tbody id="domains-table-tbody">
+            <!-- Rendered Rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
